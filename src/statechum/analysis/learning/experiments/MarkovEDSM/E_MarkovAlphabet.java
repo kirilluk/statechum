@@ -10,6 +10,7 @@ import java.io.File;
 import java.util.*;
 
 import static statechum.analysis.learning.DrawGraphs.*;
+import static statechum.analysis.learning.DrawGraphs.RGraph.PLOT_X_LABELS.XLABELS_TEXT_MANUAL;
 import static statechum.analysis.learning.experiments.MarkovEDSM.MarkovExperiment.*;
 import static statechum.analysis.learning.experiments.MarkovEDSM.MarkovLearningParameters.parseMarkovParametersRowFromCSV;
 import static statechum.analysis.learning.rpnicore.AbstractLearnerGraph.LearningAbortedReason.LEARNING_OK;
@@ -37,6 +38,7 @@ public class E_MarkovAlphabet {
         boolean aveOrMax = true;// average divide by the divisor
         boolean penaliseMissingPaths = true;
         boolean pathsOrSets = true;
+        final double alphabetMultiplierBaseline = 2;
         double [] alphabetMultValues = new double [] {0.5,1, 2, 4};
         final int chunkSizeToEvaluate = 3;
         final double weightOfInconsistencies = 0.5;
@@ -98,8 +100,11 @@ public class E_MarkovAlphabet {
                 final RBoxPlot<String> gr_InconsistencyForAlphabet = new RBoxPlot<>("Alphabet multiplier", "Inconsistency",
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_alphabetmult_inconsistency.pdf"));
                 gr_InconsistencyForAlphabet.setupForOneLineXLabels();
+                gr_InconsistencyForAlphabet.configureTextLabels(-500,1,0.5);// large value of X offset reflects Y axis going 0 .. 5000
                 gr_InconsistencyForAlphabet.setYLine(2.8);
-                gr_InconsistencyForAlphabet.setMargins(3,3.7,0.2,0.2);
+                gr_InconsistencyForAlphabet.setMargins(2.7,3.7,0.2,0.2);
+                gr_InconsistencyForAlphabet.setXLine(1.6);
+                gr_InconsistencyForAlphabet.setLabelsAuto(XLABELS_TEXT_MANUAL);
                 final Map<Double, SquareBagPlot> gr_StructuralDiffBestMap = new TreeMap<>();
                 Map<Double, FilterCollectionOfResultsForBestPerformingLearner> learnerToHowOftenBestForAllMultipliers = new TreeMap<>();
 
@@ -126,6 +131,8 @@ public class E_MarkovAlphabet {
                                             StringBuilder sb = new StringBuilder();
                                             Formatter formatter = new Formatter(sb, Locale.US);
                                             formatter.format(numberFormat, alphabetMultiplier);
+                                            if (alphabetMultiplier == alphabetMultiplierBaseline)
+                                                gr_InconsistencyForAlphabet.makeLabelBold(sb.toString());
                                             gr_InconsistencyForAlphabet.add(sb.toString(), obtainDoubleValueFromCell(Y, RESULT_VALUES.E_INCONSISTENCY_LEARNT, column));
                                         }
                                     });
@@ -145,7 +152,11 @@ public class E_MarkovAlphabet {
                                 StringBuilder sb = new StringBuilder();
                                 Formatter formatter = new Formatter(sb, Locale.US);
                                 formatter.format(numberFormat, alphabetMultiplier);
-                                gr_BestStructuralForAlphabet.add("M\n"+sb, markov);
+                                if (alphabetMultiplier == alphabetMultiplierBaseline) {
+                                    gr_BestStructuralForAlphabet.makeLabelBold("EM\n"+sb);
+                                    gr_BestStructuralForAlphabet.makeLabelBold("HV\n"+sb);
+                                }
+                                gr_BestStructuralForAlphabet.add("EM\n"+sb, markov);
                                 gr_BestStructuralForAlphabet.add("HV\n"+sb, hv_score);
                             }, null);
                     learnerToHowOftenBestForAllMultipliers.computeIfAbsent(alphabetMultiplier, aDouble -> report);
@@ -156,7 +167,7 @@ public class E_MarkovAlphabet {
                     StringBuilder sb = new StringBuilder();
                     Formatter formatter = new Formatter(sb, Locale.US);
                     formatter.format(numberFormat, alphabetMultiplier);
-                    ordering.add("M\n"+sb);
+                    ordering.add("EM\n"+sb);
                     ordering.add("HV\n"+sb);
                 }
                 gr_BestStructuralForAlphabet.setOrderingOfLabels(ordering);

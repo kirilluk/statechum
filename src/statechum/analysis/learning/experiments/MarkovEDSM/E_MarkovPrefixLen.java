@@ -106,21 +106,21 @@ public class E_MarkovPrefixLen {
             for (final int preset : learnerExperiment) {
                 String experimentName = learningGroup.outPathPrefix + File.separator + File.separator + description+"_";
                 for (int states : learningGroup.statesToUse) {
-                    final RBoxPlot<String> gr_StructuralVsChunkLenWeight = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score",
+                    final RBoxPlot<String> gr_StructuralVsChunkLenWeight = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score, EM",
                             new File(experimentName + states + "_prefixLenInconsistencyWeight_structural.pdf"));
-                    final DrawGraphs.RBagPlot gr_StructuralVsReferenceDensity = new DrawGraphs.RBagPlot("Density of Reference", "Structural Score",
+                    final DrawGraphs.RBagPlot gr_StructuralVsReferenceDensity = new DrawGraphs.RBagPlot("Density of Reference", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_density_reference_structural.pdf"));
-                    final DrawGraphs.RBagPlot gr_StructuralVsLearntDensity = new DrawGraphs.RBagPlot("Density of Learnt", "Structural Score",
+                    final DrawGraphs.RBagPlot gr_StructuralVsLearntDensity = new DrawGraphs.RBagPlot("Density of Learnt", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_density_learnt_structural.pdf"));
                     gr_StructuralVsChunkLenWeight.setupForTwoLineXLabels();
 //                    gr_StructuralVsChunkLenWeight.configureTextLabels(-0.2,1,0.5);
 //                    gr_StructuralVsChunkLenWeight.setXLine(3.2);
 //                    gr_StructuralVsChunkLenWeight.setMargins(4.2,3,0.2,0.2);
-                    final RBoxPlot<String> gr_StructuralVsChunkLenWeight_gooddensity = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score",
+                    final RBoxPlot<String> gr_StructuralVsChunkLenWeight_gooddensity = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score, EM",
                             new File(experimentName + states + "_(gooddensity)_prefixLenInconsistencyWeight_structural.pdf"));
-                    final DrawGraphs.RBagPlot gr_StructuralVsReferenceDensity_gooddensity = new DrawGraphs.RBagPlot("Density of Reference", "Structural Score",
+                    final DrawGraphs.RBagPlot gr_StructuralVsReferenceDensity_gooddensity = new DrawGraphs.RBagPlot("Density of Reference", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_(gooddensity)_density_reference_structural.pdf"));
-                    final DrawGraphs.RBagPlot gr_StructuralVsLearntDensity_gooddensity = new DrawGraphs.RBagPlot("Density of Learnt", "Structural Score",
+                    final DrawGraphs.RBagPlot gr_StructuralVsLearntDensity_gooddensity = new DrawGraphs.RBagPlot("Density of Learnt", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_(gooddensity)_density_learnt_structural.pdf"));
                     gr_StructuralVsChunkLenWeight_gooddensity.setupForTwoLineXLabels();
 
@@ -134,7 +134,7 @@ public class E_MarkovPrefixLen {
 
                     for (int perStateSquaredDensity100 : MarkovExperiment.densityFromStateNumberPrefixLen(states)) {
                         DataSelection source = new DataSelection(resultCSV,states,perStateSquaredDensity100,validityOfCells);
-                        final DrawGraphs.RBagPlot gr_StructuralVsInconsistency = new DrawGraphs.RBagPlot("Inconsistency Learnt", "Structural Score",
+                        final DrawGraphs.RBagPlot gr_StructuralVsInconsistency = new DrawGraphs.RBagPlot("Inconsistency Learnt", "Structural Score, EM",
                                 new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + perStateSquaredDensity100 + "_inconsistency_structural.pdf"));
                         final SquareBagPlot gr_StructuralDiffEMvsHV = new SquareBagPlot("Structural score, EM", "Structural Score, HV",
                                 new File(learningGroup.outPathPrefix + File.separator + description+"_"+states+ "_" + perStateSquaredDensity100 + "_EM_vs_HV.pdf"), 0, 1, true);
@@ -144,13 +144,13 @@ public class E_MarkovPrefixLen {
                         final boolean goodDensity = perStateSquaredDensity100 != MarkovExperiment.densityFromStateNumberPrefixLen(states)[densityFromStateNumberPrefixLen(states).length-1];
 
                         {// structural score for different values of prefix length and inconsistency weight, considering offset
-                            RBoxPlot<String> graph = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score",
+                            RBoxPlot<String> graph = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score, EM",
                                     new File(experimentName + states + "_" + perStateSquaredDensity100 + "_prefixLenInconsistencyWeight_structural.pdf"));
                             gr_StructuralVsChunkLenWeightForDensity.put(perStateSquaredDensity100, graph);
                             graph.setupForTwoLineXLabels();
                         }
                         {// Results above for runs where learning did not fail on L_REDS
-                            RBoxPlot<String> graph = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score",
+                            RBoxPlot<String> graph = new RBoxPlot<>("Prefix length and inconsistency weight", "Structural Score, EM",
                                     new File(experimentName + states + "_" + perStateSquaredDensity100 + "_prefixLenInconsistencyWeight_NonFailStructural.pdf"));
                             gr_StructuralWhereDidNotFailVsChunkLenWeightForDensity.put(perStateSquaredDensity100, graph);
                             graph.setupForTwoLineXLabels();
@@ -202,12 +202,12 @@ public class E_MarkovPrefixLen {
                             int chunkLen = resultEntry.getKey();
                             DrawGraphs.RBagPlot gr_StructuralVsReferenceAccuracyAllDensities = map_StructuralVsReferenceAccuracyAllDensities.
                                     computeIfAbsent(chunkLen, k->
-                                            new DrawGraphs.RBagPlot("Self-inconsistency, reference", "Structural Score",
+                                            new DrawGraphs.RBagPlot("Self-inconsistency, reference", "Structural Score, EM",
                                                     new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + k + "_difference_vs_reference_relativeinconsistency.pdf")));
 
                             DrawGraphs.RBagPlot gr_StructuralVsReferenceInconsistencyAccuracy = map_StructuralVsReferenceInconsistencyAccuracy.
                                     computeIfAbsent(chunkLen, k->{
-                                        DrawGraphs.RBagPlot plot = new DrawGraphs.RBagPlot("Self-inconsistency, reference", "Structural Score",
+                                        DrawGraphs.RBagPlot plot = new DrawGraphs.RBagPlot("Self-inconsistency, reference", "Structural Score, EM",
                                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + perStateSquaredDensity100 + "_" + k +"_difference_vs_reference_inconsistencyaccuracy.pdf"));
                                         if (states >= 40) {
                                             plot.setMargins(3, 3.5, 0.2, 0.2);
@@ -222,12 +222,12 @@ public class E_MarkovPrefixLen {
 
 //                            DrawGraphs.RBagPlot gr_StructuralVsLearntRelativeInconsistency = map_StructuralVsLearntRelativeInconsistency.
 //                                    computeIfAbsent(chunkLen, k->
-//                                        new DrawGraphs.RBagPlot("Relative inconsistency", "Structural Score",
+//                                        new DrawGraphs.RBagPlot("Relative inconsistency", "Structural Score, EM",
 //                                    new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + perStateSquaredDensity100 + "_" + k + "_difference_vs_learnt_relativeinconsistency.pdf")));
 //                            DrawGraphs.RBagPlot gr_StructuralVsLearntRelativeInconsistencyAllDensities = map_StructuralVsLearntRelativeInconsistencyAllDensities.
 //                                    computeIfAbsent(chunkLen, k-> {
 //                                        DrawGraphs.RBagPlot plot =
-//                                             new DrawGraphs.RBagPlot("Relative inconsistency", "Structural Score",
+//                                             new DrawGraphs.RBagPlot("Relative inconsistency", "Structural Score, EM",
 //                                                new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + k + "_difference_vs_learnt_relativeinconsistency.pdf"));
 //                                        if (states >= 40) {
 //                                            plot.setMargins(3, 3.5, 0.2, 0.2);
@@ -239,7 +239,7 @@ public class E_MarkovPrefixLen {
                             DrawGraphs.RBagPlot gr_StructuralVsLearntInconsistencyAccuracy =  map_StructuralVsLearntInconsistencyAccuracy.
                                     computeIfAbsent(chunkLen, k->{
                                         DrawGraphs.RBagPlot plot =
-                                                        new DrawGraphs.RBagPlot("Self-inconsistency, learnt", "Structural Score",
+                                                        new DrawGraphs.RBagPlot("Self-inconsistency, learnt", "Structural Score, EM",
                                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + perStateSquaredDensity100 + "_" + k +"_difference_vs_learnt_inconsistencyaccuracy.pdf"));
                                         if (states >= 40) {
                                             plot.setMargins(3, 3.5, 0.2, 0.2);
@@ -249,12 +249,15 @@ public class E_MarkovPrefixLen {
                                     });
                             DrawGraphs.RBagPlot gr_StructuralVsLearntInconsistencyAccuracyAllDensities =  map_StructuralVsLearntInconsistencyAccuracyAllDensities.
                                     computeIfAbsent(chunkLen, k->
-                                            new DrawGraphs.RBagPlot("Self-inconsistency, learnt", "Structural Score",
+                                            new DrawGraphs.RBagPlot("Self-inconsistency, learnt", "Structural Score, EM",
                                     new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + k +"_difference_vs_learnt_inconsistencyaccuracy.pdf")));
 
                             DrawGraphs.RBagPlot gr_StructuralVsInconsistencyPerChunkLen = map_StructuralVsInconsistencyForChunkLen.
-                                    computeIfAbsent(chunkLen, k-> new DrawGraphs.RBagPlot("Inconsistency Learnt", "Structural Score",
+                                    computeIfAbsent(chunkLen, k-> new DrawGraphs.RBagPlot("Inconsistency Learnt", "Structural Score, EM",
                                             new File(learningGroup.outPathPrefix + File.separator + description+"_" + states + "_" + perStateSquaredDensity100 + "_"+chunkLen+"_inconsistency_structural.pdf")));
+                            gr_StructuralVsInconsistencyPerChunkLen.setXLine(2.0);
+                            gr_StructuralVsInconsistencyPerChunkLen.setYLine(2.4);
+                            gr_StructuralVsInconsistencyPerChunkLen.setMargins(3,3.3,0.2,0.2);
 
                             for(MarkovExperiment.LearningReport learningReport:resultEntry.getValue()) {
                                 double markovReferenceInconsistencyAccuracy = obtainDoubleValueFromCell(learningReport.Yvalues, E_MARKOV_PREDICTIONACCURACY_REFERENCE,learningReport.column);
@@ -340,13 +343,13 @@ public class E_MarkovPrefixLen {
                         new FilterCollectionOfResultsForBestPerformingLearner.FixedPrefixLengthAndWeight(3,0.5);// baseline values
                 final SquareBagPlot gr_StructuralDiffBestGoodDensity = new SquareBagPlot("Structural Score, HV", "Structural Score, EM",
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_bestprefixlen_and_mult_(gooddensity)_HV_structuraldiffBest.pdf"), 0, 1, true);
-                final SquareBagPlot gr_StructuralDiffDefaultOrderingGoodDensity = new SquareBagPlot("Structural score, default order", "Structural Score, best order",
+                final SquareBagPlot gr_StructuralDiffDefaultOrderingGoodDensity = new SquareBagPlot("Structural score, default order", "Structural Score, EM, best order",
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_bestprefixlen_and_mult_(gooddensity)_defaultorder_bestorder.pdf"), 0, 1, true);
 
                 for (int perStateSquaredDensity100 : MarkovExperiment.densityFromStateNumberPrefixLen(states)) {
                     final SquareBagPlot gr_StructuralDiffBest = new SquareBagPlot("Structural Score, HV", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_bestprefixlen_and_mult_" + perStateSquaredDensity100 + "_HV_structuraldiffBest.pdf"), 0, 1, true);
-                    final SquareBagPlot gr_StructuralDiffDefaultOrdering = new SquareBagPlot("Structural score, default order", "Structural Score, best order",
+                    final SquareBagPlot gr_StructuralDiffDefaultOrdering = new SquareBagPlot("Structural score, default order", "Structural Score, EM, best order",
                             new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_bestprefixlen_and_mult_" + perStateSquaredDensity100 + "_defaultorder_bestorder.pdf"), 0, 1, true);
                     // Now select the best result from all those available
                     FilterCollectionOfResultsForBestPerformingLearner report = new FilterCollectionOfResultsForBestPerformingLearner(states, perStateSquaredDensity100, resultCSV, validityOfCells);
@@ -367,9 +370,9 @@ public class E_MarkovPrefixLen {
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_(gooddensity,ch=2,3)_bestprefixlen_and_mult_defaultorder_diff.pdf"), 0.3, 1, true);
                 final RBagPlot gr_RuntimeDefaultOrderingImprovementGoodDensity = new RBagPlot("RunTime, baseline", "RunTime, best for default order",
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_(gooddensity,ch=2,3)_bestprefixlen_and_mult_defaultorder_runtime.pdf"));
-                final SquareBagPlot gr_StructuralDiffImprovementGoodDensity = new SquareBagPlot("Structural score, baseline", "Structural Score, best order",
+                final SquareBagPlot gr_StructuralDiffImprovementGoodDensity = new SquareBagPlot("Structural score, baseline", "Structural Score, best inconsistency",
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_(gooddensity,ch=2,3)_bestprefixlen_and_mult_and_order_diff.pdf"), 0.3, 1, true);
-                final RBagPlot gr_RuntimeImprovementGoodDensity = new RBagPlot("RunTime, baseline", "RunTime, best order",
+                final RBagPlot gr_RuntimeImprovementGoodDensity = new RBagPlot("RunTime, baseline", "RunTime, best inconsistency",
                         new File(learningGroup.outPathPrefix + File.separator + description + "_" + states + "_(gooddensity,ch=2,3)_bestprefixlen_and_mult_and_order_runtime.pdf"));
 
                 final SquareBagPlot gr_StructuralDiffConstChlenDefaultOrderingImprovementGoodDensity = new SquareBagPlot("Structural score, baseline", "Structural Score, best for default order",

@@ -128,28 +128,28 @@ public class E_MarkovLearnWithCentre {
                     final RBoxPlot<String> gr_PresetPerformanceBest = new RBoxPlot<>("Learning strategy", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_structural.pdf"));
                     gr_PresetPerformanceBest.setupForTwoLineXLabels();
-                    List<String> columntOrdering = Arrays.asList("EM", "M\nB", "M\nF", "R\nF", "R\nB");
-                    gr_PresetPerformanceBest.setOrderingOfLabels(columntOrdering);
+                    List<String> columnOrdering = Arrays.asList("EM", "M\nB", "M\nF", "I\nB", "I\nF");
+                    gr_PresetPerformanceBest.setOrderingOfLabels(columnOrdering);
                     final RBoxPlot<String> gr_PresetTimeCappedPerformanceBest = new RBoxPlot<>("Learning strategy", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_timecapped_structural.pdf"));
                     gr_PresetTimeCappedPerformanceBest.setupForTwoLineXLabels();
-                    gr_PresetTimeCappedPerformanceBest.setOrderingOfLabels(columntOrdering);
+                    gr_PresetTimeCappedPerformanceBest.setOrderingOfLabels(columnOrdering);
                     final RBoxPlot<String> gr_PresetRuntimeBest = new RBoxPlot<>("Learning strategy", "Runtime, sec",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_runtime.pdf"));
                     gr_PresetRuntimeBest.setupForTwoLineXLabels();
-                    gr_PresetRuntimeBest.setOrderingOfLabels(columntOrdering);
+                    gr_PresetRuntimeBest.setOrderingOfLabels(columnOrdering);
                     gr_PresetRuntimeBest.setYLine(3);
                     gr_PresetRuntimeBest.setMargins(4,4,0.2,0.2);
                     final RBoxPlot<String> gr_PresetTimeCappedRuntimeBest = new RBoxPlot<>("Learning strategy", "Runtime, sec",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_timecapped_runtime.pdf"));
                     gr_PresetTimeCappedRuntimeBest.setupForTwoLineXLabels();
-                    gr_PresetTimeCappedRuntimeBest.setOrderingOfLabels(columntOrdering);
+                    gr_PresetTimeCappedRuntimeBest.setOrderingOfLabels(columnOrdering);
                     gr_PresetTimeCappedRuntimeBest.setYLine(3);
                     gr_PresetTimeCappedRuntimeBest.setMargins(4,4,0.2,0.2);
                     final RBoxPlot<String> gr_PresetRuntimeBestCapped = new RBoxPlot<>("Learning strategy", "Runtime, sec",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_runtime_capped.pdf"));
                     gr_PresetRuntimeBestCapped.setupForTwoLineXLabels();
-                    gr_PresetRuntimeBestCapped.setOrderingOfLabels(columntOrdering);
+                    gr_PresetRuntimeBestCapped.setOrderingOfLabels(columnOrdering);
                     gr_PresetRuntimeBestCapped.setYLine(3);
                     gr_PresetRuntimeBestCapped.setMargins(4,4,0.2,0.2);
 //                    gr_PresetPerformanceBest.configureTextLabels(-0.42,0,0);
@@ -160,7 +160,7 @@ public class E_MarkovLearnWithCentre {
                     final Map<Double,RBoxPlot<String>> weightToResults = new HashMap<>();
 
                     // This maps preset values in experiments (0 .. 4) to their names in the plots.
-                    String[] presetDescription = new String[]{"EM", "M\nB", "R\nF", "R\nB", "M\nF"};
+                    String[] presetDescription = new String[]{"EM", "M\nB", "I\nF", "I\nB", "M\nF"};
 
                     // Now select the best result from all those available
                     for (Map.Entry<String, Map<String, String>> rowEntry : resultCSV.rowColumnText.entrySet()) {

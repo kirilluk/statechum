@@ -155,11 +155,11 @@ public class E_MarkovCentre {
             String prefix = learningGroup.outPathPrefix + File.separator + description + "_states=" + states + "_traceNum=" + traceNum + "_weightOfInconsistencies="+weightOfInconsistencies+"_";
             gr_NumberOfCentreCorrect = new DrawGraphs.RBoxPlot<>("Centre Selection", "Number of correct selection",
                     new File(prefix + "centreselection_numbercorrect.pdf"));
-            gr_NumberOfCentreCorrect.setupForOneLineXLabels();
+            gr_NumberOfCentreCorrect.setupForTwoLineXLabels();
             gr_NumberOfCentreCorrect.configureTextLabels(-3,1,0.5);
             gr_PercentageOfCentreCorrect = new DrawGraphs.RBoxPlot<>("Centre Selection", "% of correct selection",
                     new File(prefix + "centreselection_percentagecorrect.pdf"));
-            gr_PercentageOfCentreCorrect.setupForOneLineXLabels();
+            gr_PercentageOfCentreCorrect.setupForTwoLineXLabels();
             gr_PercentageOfCentreCorrect.configureTextLabels(-3,1,0.5);
             gr_InconsistenciesForCentres = new DrawGraphs.RBoxPlot<>("Centre Selection", "Inconsistency (clamped to " + inconsistencyClamp + ")",
                     new File(prefix + "centreselection_inconsistency.pdf"));
@@ -294,7 +294,7 @@ public class E_MarkovCentre {
                                                     if (inconsistency > inconsistencyClamp)
                                                         inconsistency = inconsistencyClamp;
 
-                                                    String parametersAsString = wlen + "_" + d;
+                                                    String parametersAsString = wlen + "\n" + d;
                                                     resultsToUpdate.total.computeIfAbsent(parametersAsString, k -> new AtomicInteger(0));
                                                     resultsToUpdate.total.get(parametersAsString).incrementAndGet();
                                                     resultsToUpdate.count.computeIfAbsent(parametersAsString, k -> new AtomicInteger(0));

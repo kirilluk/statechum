@@ -128,6 +128,9 @@ public class E_MarkovLearnWithCentre {
                     final RBoxPlot<String> gr_PresetPerformanceBest = new RBoxPlot<>("Learning strategy", "Structural Score, EM",
                             new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_structural.pdf"));
                     gr_PresetPerformanceBest.setupForTwoLineXLabels();
+                    final RBoxPlot<String> gr_PresetPerformanceBestVS20Sec = new RBoxPlot<>("Learning strategy", "Structural Score",
+                            new File(learningGroup.outPathPrefix + File.separator + description+"_"+states + "_centre-learner_tracenum=" + traceQuantityToUse + "_tracelength="+traceLength+"_best_minus_20sec-structural.pdf"));
+                    gr_PresetPerformanceBestVS20Sec.setupForTwoLineXLabels();
                     List<String> columnOrdering = Arrays.asList("EM", "M\nB", "M\nF", "I\nB", "I\nF");
                     gr_PresetPerformanceBest.setOrderingOfLabels(columnOrdering);
                     final RBoxPlot<String> gr_PresetTimeCappedPerformanceBest = new RBoxPlot<>("Learning strategy", "Structural Score, EM",
@@ -186,14 +189,17 @@ public class E_MarkovLearnWithCentre {
 
                                             if (columnValues.learner == LearningAlgorithms.ScoringToApply.SCORING_MARKOV && columnValues.parameters.preset == preset) {
                                                 // Now at the columns of interest (specific preset but different parameter of Markov)
+                                                boolean learntOK = obtainStringValueFromCell(Y, RESULT_VALUES.E_SUCCESS, column).equals(LEARNING_OK.name);
                                                 boolean alwaysPositive = obtainBooleanValueFromCell(Y, E_INCONSISTENCY_ALWAYSPOSITIVE,column);
                                                 double bcr = obtainDoubleValueFromCell(Y, E_BCR,column);
                                                 double structural = obtainDoubleValueFromCell(Y, E_DIFF,column);
                                                 long inconsistency = obtainLongValueFromCell(Y, E_INCONSISTENCY_LEARNT,column);
 
                                                 MarkovExperiment.LearningReport report = new MarkovExperiment.LearningReport(bcr, structural, inconsistency, alwaysPositive, columnText,Y, column);
-                                                learningResultForThisRowAndAllWeightsAndPresets.computeIfAbsent(columnValues.parameters.weightOfInconsistencies.weight, w -> new HashMap<>())
-                                                        .computeIfAbsent(preset, p -> new MarkovExperiment.LearningReport()).updateIfValueBetter(report);
+                                                MarkovExperiment.LearningReport accumulatedReport = learningResultForThisRowAndAllWeightsAndPresets.computeIfAbsent(columnValues.parameters.weightOfInconsistencies.weight, w -> new HashMap<>())
+                                                        .computeIfAbsent(preset, p -> new MarkovExperiment.LearningReport());
+                                                if (learntOK)
+                                                    accumulatedReport.updateIfValueBetter(report);
                                             }
                                         });
 
@@ -267,6 +273,8 @@ public class E_MarkovLearnWithCentre {
                                 gr_PresetTimeCappedPerformanceBest.add(presetDescription[entry.getKey()], entry.getValue().structural);
                                 gr_PresetTimeCappedRuntimeBest.add(presetDescription[entry.getKey()], (double)runtimeBestCappedLearningResultForThisRowAndAllPresets.get(entry.getKey()).get());
                             }
+                            for (Map.Entry<Integer, MarkovExperiment.LearningReport> entry : bestTimeCappedLearningResultForThisRowAndAllPresets.entrySet())
+                                gr_PresetPerformanceBestVS20Sec.add(presetDescription[entry.getKey()], bestLearningResultForThisRowAndAllPresets.get(entry.getKey()).structural-entry.getValue().structural);
 //                            gr_PresetPerformanceBest.add("Best", bestLearningResultForThisRow.structural);
 
                             // For a given weight, weightToPresetToValues maps preset to outcome.
@@ -299,6 +307,7 @@ public class E_MarkovLearnWithCentre {
 
                     gr_PresetTimeCappedPerformanceBest.reportResults(learningGroup.gr);
                     gr_PresetTimeCappedRuntimeBest.reportResults(learningGroup.gr);
+                    gr_PresetPerformanceBestVS20Sec.reportResults(learningGroup.gr);
                     for(Map.Entry<Double,RBoxPlot<String>> entry:weightToResults.entrySet())
                         entry.getValue().reportResults(learningGroup.gr);
                 }

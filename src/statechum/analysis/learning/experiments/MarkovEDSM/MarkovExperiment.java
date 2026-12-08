@@ -757,6 +757,7 @@ public class MarkovExperiment
     }
 
 	static class LearningReport {
+		int attemptNumber = 0;
 		double bcr = 0, structural = 0;
 		String columnText = "NONE";
 		long inconsistency = -1;
@@ -782,6 +783,7 @@ public class MarkovExperiment
 			this.alwaysPositive = alwaysPositive;
 			this.Yvalues = Yvalues;
 			this.column = column;
+			this.attemptNumber = 0;
 		}
 
 		@Override
@@ -802,6 +804,7 @@ public class MarkovExperiment
 		 * @param report learning report
 		 */
 		public void updateIfValueBetterIfSuccessfulAndRecordSeen(boolean learntOK, LearningReport report) {
+			++attemptNumber;
 			valueObserved = true;
 			if (learntOK)
 				updateIfValueBetter(report);
@@ -810,7 +813,9 @@ public class MarkovExperiment
 					column = report.column;
 		}
 		public void updateIfValueBetter(LearningReport report) {
-			if ((inconsistency < 0 && report.inconsistency >= 0) || inconsistency > report.inconsistency || (!alwaysPositive && report.alwaysPositive)) {
+			++attemptNumber;
+
+			if ((inconsistency < 0 && report.inconsistency >= 0) || inconsistency > report.inconsistency) {
 				valueObserved = true;
 				bcr = report.bcr;
 				structural = report.structural;

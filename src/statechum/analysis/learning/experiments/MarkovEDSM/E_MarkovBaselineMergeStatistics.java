@@ -89,7 +89,7 @@ public class E_MarkovBaselineMergeStatistics {
             Set<RESULT_VALUES> validityOfCells = obtainValidityOfCellValues(description,resultCSV);checkFullTransitionCoverageAttained(description, resultCSV, validityOfCells);
             for (int states : learningGroup.statesToUse) {
                 String experimentNameForAllDensities = learningGroup.outPathPrefix + File.separator + description + "_" + states+"_";
-                final RBagPlot gr_TotalMergers_Structural = new RBagPlot("Mergers done", "Structural difference", new File(experimentNameForAllDensities + "totalmergers_structuraldiff.pdf"));
+                final RBagPlot gr_TotalMergers_Structural = new RBagPlot("Mergers done", "Structural Score, EM", new File(experimentNameForAllDensities + "totalmergers_structuraldiff.pdf"));
                 gr_TotalMergers_Structural.setMargins(3,3,0.2,0.6);
                 final DrawGraphs.Correlation correlation_mergers_diff = new DrawGraphs.Correlation(new File(experimentNameForAllDensities + "correlation_mergers_diff.csv"));
 
@@ -130,7 +130,7 @@ public class E_MarkovBaselineMergeStatistics {
                 NumberFormat f_signtest = new DecimalFormat("0.00E00");
                 NumberFormat f_corr = new DecimalFormat("0.00");
                 System.out.println("States: "+states+
-                        " correlation between number of mergers and structural difference: "+f_corr.format(correlation_mergersdiff.statistic)
+                        " correlation between number of mergers and structural score: "+f_corr.format(correlation_mergersdiff.statistic)
                 );
             }
         }

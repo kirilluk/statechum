@@ -543,6 +543,67 @@ public class MarkovModel
 		convertOccurrenceMatrixToPTA();
 	}
 
+	public static class HistogramResult {
+		public final int top10percent, top30percent;
+		public final int average, numberOfValues, median;
+
+		public HistogramResult(int numberOfValues, int average, int median, int top30percent, int top10percent) {
+			this.numberOfValues = numberOfValues;
+			this.average = average;
+			this.top10percent = top10percent;
+			this.median = median;
+			this.top30percent = top30percent;
+		}
+	}
+
+	public HistogramResult computeHistogram() {
+		final ArrayList<Integer> histogram = new ArrayList<>();
+		PTAExploration<Boolean> exploration = new PTAExploration<Boolean>(markovMatrix) {
+			@Override
+			public Boolean newUserObject() {
+				return null;
+			}
+
+			@Override
+			public void nodeEntered(PTAExplorationNode currentNode, @SuppressWarnings("unused")	LinkedList<PTAExplorationNode> pathToInit)
+			{
+				PredictionForSequence prediction = (PredictionForSequence)currentNode.getState();
+				if (prediction.occurrence.firstElem > 0)
+					histogram.add(prediction.occurrence.firstElem);
+			}
+
+			@Override
+			public void leafEntered(PTAExplorationNode currentNode,	LinkedList<PTAExplorationNode> pathToInit)
+			{
+				nodeEntered(currentNode, pathToInit);
+			}
+
+			@Override
+			public void nodeLeft(@SuppressWarnings("unused") PTAExplorationNode currentNode,	@SuppressWarnings("unused")	LinkedList<PTAExplorationNode> pathToInit)
+			{
+				// nothing to do here.
+			}
+
+		};
+		exploration.walkThroughAllPaths();
+		histogram.sort(Integer::compareTo);
+
+		int numberOfValues = histogram.size(), average = 0, median = 0, top30percent = 0, top10percent = 0;
+		for(int value:histogram)
+			average+=value;
+		if (numberOfValues > 0)
+			average/=numberOfValues;
+		int positionTop10 = (int)Math.round(numberOfValues*0.9);
+		if (positionTop10 < numberOfValues)
+			top10percent = histogram.get(positionTop10);
+		int positionTop30 = (int)Math.round(numberOfValues*0.7);
+		if (positionTop30 < numberOfValues)
+			top30percent = histogram.get(positionTop30);
+		if (numberOfValues > 0)
+			median = histogram.get(numberOfValues/2);
+		return new  HistogramResult(numberOfValues, average, median, top30percent, top10percent);
+	}
+
 	private void convertOccurrenceMatrixToPTA() {
 		// Construct a matrix from trace data, including marking of conflicting data as invalid (conflicts arise where a path is too short).
 		// A prefix of either a positive/ a negative/ a failure (where there are some states from which a shorter

@@ -137,9 +137,25 @@ public class E_MarkovCaseStudies {
         }
     }
 
+    public static class MarkovLearningCaseStudyParameters extends MarkovLearningBaselineParameters {
+
+        public MarkovLearningCaseStudyParameters(LearningAlgorithms.ScoringToApply l, int argStates, double argAlphabetMultiplier, int perStateSquaredDensity10, int argSample, int argTrainingSample) {
+            super(l, argStates, argAlphabetMultiplier, perStateSquaredDensity10, argSample, argTrainingSample);
+        }
+
+        @Override
+        public String getSubExperimentName() {
+            return description;
+        }
+
+        public boolean getReportMarkovStatistics() {
+            return traceQuantity == 1;
+        }
+    }
+
     public static class MarkovLearnerRunnerForCaseStudies extends MarkovLearnerRunner {
 
-        public MarkovLearnerRunnerForCaseStudies(String outDir, MarkovLearningBaselineParameters parameters, ProgressDecorator.LearnerEvaluationConfiguration ev) {
+        public MarkovLearnerRunnerForCaseStudies(String outDir, MarkovLearningCaseStudyParameters parameters, ProgressDecorator.LearnerEvaluationConfiguration ev) {
             super(outDir, parameters, ev);
         }
 
@@ -353,7 +369,7 @@ public class E_MarkovCaseStudies {
                                             // For some case studies (FanTempController_T) there is a large amount of data - need Array-based data structures
                                             ev.config.setTransitionMatrixImplType(caseStudyInformationMap.get(casestudy).transitionMatrixImplType);
                                             ev.config.setTimeOut(timeout);
-                                            MarkovLearningBaselineParameters parameters = new MarkovLearningBaselineParameters(learnerKind, states, 0, 0, casestudy, trainingSample);
+                                            MarkovLearningCaseStudyParameters parameters = new MarkovLearningCaseStudyParameters(learnerKind, states, 0, 0, casestudy, trainingSample);
                                             parameters.setTraceLengthMultiplier(traces_lengthmult.secondElem);
                                             parameters.setExperimentID(traceQuantityToUse, learningGroup.traceLengthMultiplierMax, 0);
                                             parameters.markovParameters.setMarkovParameters(preset, chunkSizeToEvaluate, pathsOrSets,

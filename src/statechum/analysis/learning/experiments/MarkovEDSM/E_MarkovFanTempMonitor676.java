@@ -86,7 +86,7 @@ public class E_MarkovFanTempMonitor676 extends E_MarkovCaseStudies {
                                     // For some case studies (FanTempController_T) there is a large amount of data - need Array-based data structures
                                     ev.config.setTransitionMatrixImplType(caseStudyInformationMap.get(casestudy).transitionMatrixImplType);
                                     ev.config.setTimeOut(timeout);
-                                    MarkovLearningBaselineParameters parameters = new MarkovLearningBaselineParameters(learnerKind, states, 0, 0, casestudy, trainingSample);
+                                    MarkovLearningCaseStudyParameters parameters = new MarkovLearningCaseStudyParameters(learnerKind, states, 0, 0, casestudy, trainingSample);
                                     parameters.setTraceLengthMultiplier(traces_lengthmult.secondElem);
                                     parameters.setExperimentID(traceQuantityToUse, learningGroup.traceLengthMultiplierMax, 0);
                                     parameters.markovParameters.setMarkovParameters(preset, chunkSizeToEvaluate, pathsOrSets,

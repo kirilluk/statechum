@@ -351,7 +351,13 @@ public class MarkovExperiment
 			final MarkovModel markovModel = new MarkovModel(par.markovParameters.chunkLen,true,true,true,false);
 			markovModel.createMarkovFromPositiveDataAndGenerateInversePredictions(new ArrayList<>(),true);// use the new 'positive' version of fanout inconsistency computation.
 			new MarkovClassifierLG(markovModel, pta,null).updateMarkov(false);
-			
+
+//			if (par.learnerToUse.isMarkov() &&
+//					par.markovParameters.useCentreVertex == false && par.markovParameters.weightOfInconsistencies.weight == 2.0 && // we pick a very
+//					(par instanceof E_MarkovCaseStudies.MarkovLearningCaseStudyParameters) && ((E_MarkovCaseStudies.MarkovLearningCaseStudyParameters)par).getReportMarkovStatistics()) {
+//				MarkovModel.HistogramResult histogram = markovModel.computeHistogram();
+//				System.out.println("case study,"+par.sample+",("+par.getColumnID()+"),Prefix len,"+(par.markovParameters.chunkLen-1)+",number of entries,"+histogram.numberOfValues+",average,"+histogram.average+",median,"+histogram.median+",top30percent,"+histogram.top30percent +",top10percent,"+histogram.top10percent);
+//			}
 			pta.clearColours();
 
 			assert pta.getStateNumber() == pta.getAcceptStateNumber() : "graph with negatives but onlyUsePositives is set";
@@ -470,7 +476,14 @@ public class MarkovExperiment
 //			LearnerGraphND grA=buildLearnerGraphND(graphA, "labellingDemo_A_"+counter,config,null),
 //					grB=buildLearnerGraphND(graphB, "labellingDemo_B_"+counter,config,null);
 
-//			if (dataSample.actualLearner.differenceStructural.getValue() > 0.965) {
+//			if ((dataSample.actualLearner.differenceStructural.getValue() > 0.93 && dataSample.actualLearner.differenceBCR.getValue() < 0.74) &&
+//			(dataSample.actualLearner.differenceStructural.getValue() < 0.5 && dataSample.actualLearner.differenceBCR.getValue() > 0.95)) &&
+//					(par.learnerToUse == SCORING_HV || par.learnerToUse.isMarkov())
+//			)
+//			{
+//				System.out.println(par.learnerToUse+" result: "+dataSample.actualLearner.differenceStructural.getValue()+ " BCR = "+ dataSample.actualLearner.differenceBCR.getValue());
+//				DifferenceToReferenceLanguageBCR mat = (DifferenceToReferenceLanguageBCR) dataSample.actualLearner.differenceBCR;
+//				System.out.println("confusion matrix: "+mat);
 //				DirectedSparseGraph gr = DifferenceVisualiser.ChangesToGraph.computeVisualisationParameters(
 //						Synapse.StatechumProcess.constructFSM(referenceGraph), DifferenceVisualiser.ChangesToGraph.computeGD(referenceGraph, actualAutomaton, referenceGraph.config));
 //				Visualiser.updateFrame(gr, null);gr.setUserDatum(JUConstants.TITLE,referenceGraph.getName(), UserData.SHARED);
@@ -532,12 +545,10 @@ public class MarkovExperiment
 				if (dataSample.actualLearner.differenceBCR.getValue() < 1.0 && dataSample.actualLearner.differenceStructural.getValue() == 1.0)
 				{
 					System.out.println("Graph with perfect DIFF but wrong initial state: "+SGE_ExperimentRunner.RunSubExperiment.constructFileName(graphFileNameDir,nameOUTCOME,par));
-					/*
-					CmpVertex newInit = LearningSupportRoutines.findBestMatchForInitialVertexInGraph(actualAutomaton,pta);// this cannot return null since the outcome of learning will have at least one state
-					DifferenceToReferenceDiff.estimationOfDifferenceDiffMeasure(referenceGraph, actualAutomaton, learnerInitConfiguration.config, 1);
-					Visualiser.updateFrame(actualAutomaton, referenceGraph);
-					System.out.println();
-					*/
+//					CmpVertex newInit = LearningSupportRoutines.findBestMatchForInitialVertexInGraph(actualAutomaton,pta);// this cannot return null since the outcome of learning will have at least one state
+//					DifferenceToReferenceDiff.estimationOfDifferenceDiffMeasure(referenceGraph, actualAutomaton, learnerInitConfiguration.config, 1);
+//					Visualiser.updateFrame(actualAutomaton, referenceGraph);
+//					System.out.println();
 				}
 				Collection<List<Label>> wset = WMethod.computeWSet_reducedw(referenceGraph);
 				int wSeqLen = 0;
@@ -1444,6 +1455,8 @@ public class MarkovExperiment
 			@Override
 			public void processSubResult(ExperimentResult<MarkovLearningParameters> result, SGE_ExperimentRunner.RunSubExperiment<MarkovLearningParameters, ExperimentResult<MarkovLearningParameters>> experimentrunner) throws
 					IOException {// in these experiments, samples are singleton sequences because we run each of them in a separate process, in order to increase the efficiency with which all tasks are split between CPUs in an iceberg grid.
+//				if (result.samples.isEmpty())
+//					return;
 				PairQualityLearner.SampleData sm = result.samples.get(0);
 				PairQualityLearner.ScoresForGraph data = sm.actualLearner;
 
